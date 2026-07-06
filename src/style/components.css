@@ -559,7 +559,7 @@
 .footer__col a {
   display: block;
   font-size: var(--text-sm);
-  color: var(--ink-faint);
+  color: #ffffff;
   padding: 3px 0;
   transition: color var(--duration-fast) var(--ease-out);
 }
