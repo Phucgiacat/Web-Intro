@@ -456,6 +456,14 @@
   color: var(--ink-muted);
 }
 
+.pricing-card__price-vnd {
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--ink-muted, rgba(255,255,255,0.5));
+  opacity: 0.65;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
 .pricing-card__desc {
   color: var(--ink-muted);
   font-size: var(--text-lg); /* Larger description */
