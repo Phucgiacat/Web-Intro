@@ -753,6 +753,86 @@
     </div>
   </footer>
 
+
+  <!-- ═══ FLOATING ZALO CHAT BUTTON ═══ -->
+  <a href="https://zalo.me/0835108363" target="_blank" rel="noopener noreferrer" id="zalo-chat-btn" title="Chat với chúng tôi qua Zalo" aria-label="Chat Zalo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28" fill="none">
+      <path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4z" fill="#fff"/>
+      <path d="M24 7c9.389 0 17 7.611 17 17s-7.611 17-17 17S7 33.389 7 24 14.611 7 24 7z" fill="#0068FF"/>
+      <path d="M30.5 16h-13c-1.933 0-3.5 1.567-3.5 3.5v9c0 1.933 1.567 3.5 3.5 3.5h3.5l3 3 3-3h3.5c1.933 0 3.5-1.567 3.5-3.5v-9c0-1.933-1.567-3.5-3.5-3.5z" fill="#fff"/>
+      <text x="24" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#0068FF" font-family="Arial,sans-serif">Zalo</text>
+    </svg>
+    <span class="zalo-tooltip">Chat Zalo</span>
+  </a>
+
+  <style>
+    #zalo-chat-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #0068FF;
+      box-shadow: 0 4px 16px rgba(0, 104, 255, 0.4), 0 0 0 0 rgba(0, 104, 255, 0.4);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      animation: zalo-pulse 2s ease-in-out infinite;
+    }
+    #zalo-chat-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 24px rgba(0, 104, 255, 0.55);
+      animation: none;
+    }
+    #zalo-chat-btn .zalo-tooltip {
+      position: absolute;
+      right: 68px;
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    #zalo-chat-btn .zalo-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-left-color: #1a1a2e;
+    }
+    #zalo-chat-btn:hover .zalo-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    @keyframes zalo-pulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(0, 104, 255, 0.4), 0 0 0 0 rgba(0, 104, 255, 0.4); }
+      50% { box-shadow: 0 4px 16px rgba(0, 104, 255, 0.4), 0 0 0 12px rgba(0, 104, 255, 0); }
+    }
+    @media (max-width: 768px) {
+      #zalo-chat-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
+      }
+      #zalo-chat-btn svg { width: 24px; height: 24px; }
+    }
+  </style>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 
