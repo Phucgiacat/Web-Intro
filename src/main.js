@@ -276,24 +276,35 @@ function initSmoothScroll() {
       const target = document.querySelector(targetId);
       
       if (target) {
+        // Link tới một mục nằm trong section (VD: #core-team trên Trang chủ) → mở section chứa nó rồi cuộn tới mục đó
+        const section = target.classList.contains('content-section') ? target : target.closest('.content-section');
+        const sectionId = section ? `#${section.id}` : targetId;
+
         // If the target is a content section, show it and hide others
-        if (target.classList.contains('content-section')) {
+        if (section) {
           document.querySelectorAll('.content-section').forEach(sec => {
             sec.classList.remove('active-section');
           });
-          target.classList.add('active-section');
+          section.classList.add('active-section');
 
           // Update active nav link
           document.querySelectorAll('.nav__link').forEach(navLink => {
             navLink.classList.remove('active');
-            if (navLink.getAttribute('href') === targetId) {
+            if (navLink.getAttribute('href') === sectionId) {
               navLink.classList.add('active');
             }
           });
         }
 
-        // Jump to top instantly, acting like a new page load
-        window.scrollTo(0, 0);
+        if (section && section !== target) {
+          requestAnimationFrame(() => {
+            const top = target.getBoundingClientRect().top + window.scrollY - 90; // chừa chỗ cho thanh menu
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          });
+        } else {
+          // Jump to top instantly, acting like a new page load
+          window.scrollTo(0, 0);
+        }
 
         // Close mobile menu if open
         document.querySelector('.mobile-menu')?.classList.remove('open');

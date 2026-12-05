@@ -35,6 +35,18 @@
   z-index: 0;
 }
 
+/* Trang chủ: phần giới thiệu + Đội ngũ Phát triển xếp dọc */
+.hero {
+  flex-direction: column;
+}
+
+.hero__team {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: var(--space-3xl);
+}
+
 /* Full background for the flag */
 #flag-container {
   position: fixed;
